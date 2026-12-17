@@ -1,0 +1,19 @@
+apiVersion : apps/v1
+kind: Deployment
+metadata:
+  name: resortapp 
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: resortapp
+  template:
+    metadata:
+      labels:
+        app: resortapp 
+    spec:
+      containers:
+        - name: resortapp 
+          image: myacrrepo431.azurecr.io/resortapp
+          ports:
+          - containerPort: 80

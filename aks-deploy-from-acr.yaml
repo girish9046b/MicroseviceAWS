@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-resort-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: resort-app
+  template:
+    metadata:
+      labels:
+        app: resort-app
+    spec:
+      containers:
+      - name: my-resort-app
+        image: resortacr.azurecr.io/girish9046b/MicroseviceAWS:#{Build.BuildId}#
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8085
+# service type loadbalancer       
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: resort-app
+    k8s-app: resort-app
+  name: resort-app
+spec:
+  ports:
+  - name: http
+    port: 80
+    protocol: TCP
+    targetPort: 8085
+  type: LoadBalancer
+  selector:
+    app: resort-app
