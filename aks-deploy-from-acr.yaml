@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: my-resort-app
-        image: resortacr.azurecr.io/girish9046b/MicroseviceAWS:#{Build.BuildId}#
+        image: resortacr.azurecr.io/girish9046b/microseviceaws:#{Build.BuildId}#
         imagePullPolicy: Always
         ports:
         - containerPort: 8085
