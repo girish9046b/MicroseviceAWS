@@ -5,14 +5,15 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 //import org.springframework.web.client.RestTemplate;
-
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 //@EnableDiscoveryClient
 @RestController
 @RequestMapping("/maths")
 public class Add {
 
-
+	private static final Logger logger = LoggerFactory.getLogger(Add.class);
 	
 	@RequestMapping("/add/{a}/{b}")
 	// @HystrixCommand(fallbackMethod = "client2NotConnected",
@@ -22,7 +23,7 @@ public class Add {
 	//	    })
 	public int getSum(@PathVariable("a") int a,@PathVariable("b") int b) {
 
-		System.out.println("...........Add server-1111111111111.2223 3333 ........... ");
+		logger.info("...........Add server-1111111111111.2223 3333 ........... ");
 		
 		int sum = a + b + 10 ;  //restTemplate.getForObject("http://CLIENT2/maths/sum/"+a+"/"+b, Integer.class);
 		return sum;
@@ -35,7 +36,7 @@ public class Add {
 	//	       @HystrixProperty(name = "circuitBreaker.errorThresholdPercentage", value="60")
 	//	    })
 	public int getSub(@PathVariable("a") int a,@PathVariable("b") int b) {
-		System.out.println("...........Add server-111............");
+		logger.info("...........Add server-111............");
 		
 		int sum = a - b ;  //restTemplate.getForObject("http://CLIENT2/maths/sum/"+a+"/"+b, Integer.class);
 		return sum;
@@ -48,7 +49,7 @@ public class Add {
 	//	       @HystrixProperty(name = "circuitBreaker.errorThresholdPercentage", value="60")
 	//	    })
 	public int getPro(@PathVariable("a") int a,@PathVariable("b") int b) {
-		System.out.println("...........Add server-111............");
+		logger.info("...........Add server-111............");
 		
 		int sum = a * b ;  //restTemplate.getForObject("http://CLIENT2/maths/sum/"+a+"/"+b, Integer.class);
 		return sum;
