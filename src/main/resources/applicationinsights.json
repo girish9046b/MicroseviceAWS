@@ -1,0 +1,11 @@
+{
+  "connectionString": "InstrumentationKey=40a7c5bf-d494-4dcc-a8ed-68f42e699538;",
+  "role": {
+    "name": "my-springboot-service"
+  },
+  "instrumentation": {
+    "logging": {
+      "level": "INFO"
+    }
+  }
+}
