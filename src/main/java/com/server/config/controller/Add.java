@@ -1,5 +1,6 @@
 package com.server.config.controller;
 
+import org.springframework.beans.factory.annotation.Value;
 //import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -14,6 +15,8 @@ import org.slf4j.LoggerFactory;
 public class Add {
 
 	private static final Logger logger = LoggerFactory.getLogger(Add.class);
+	@Value("${employee.increment}")
+    private int increment;
 	
 	@RequestMapping("/add/{a}/{b}")
 	// @HystrixCommand(fallbackMethod = "client2NotConnected",
@@ -25,7 +28,7 @@ public class Add {
 
 		logger.info("...........Add server-1111111111111.2223 3333 ........... ");
 		
-		int sum = a + b + 10 ;  //restTemplate.getForObject("http://CLIENT2/maths/sum/"+a+"/"+b, Integer.class);
+		int sum = a + b + increment ;  //restTemplate.getForObject("http://CLIENT2/maths/sum/"+a+"/"+b, Integer.class);
 		return sum;
 	}
 	
