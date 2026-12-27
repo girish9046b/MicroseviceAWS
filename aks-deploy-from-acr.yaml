@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: my-resort-deployment
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: resort-app
@@ -18,7 +18,10 @@ spec:
         imagePullPolicy: Always
         ports:
         - containerPort: 8080
-# service type loadbalancer       
+        env:
+        - name: EMPLOYEE_INCREMENT
+          value: "#{dbUrl}#"
+# service type loadbalancer
 ---
 apiVersion: v1
 kind: Service
